@@ -1,0 +1,27 @@
+# Pushing a tag such as v1.0.0 builds both versions from source and publishes a release.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          powershell -NoProfile -ExecutionPolicy Bypass -File windows/Source/Build.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          Copy-Item chrome Scrollbox-Chrome -Recurse
+          Copy-Item windows Scrollbox -Recurse
+          Copy-Item LICENSE, PRIVACY.md Scrollbox-Chrome
+          Copy-Item LICENSE, PRIVACY.md Scrollbox
+          Compress-Archive Scrollbox-Chrome Scrollbox-Chrome.zip
+          Compress-Archive Scrollbox Scrollbox-Windows.zip
+          gh release create $env:GITHUB_REF_NAME Scrollbox-Chrome.zip Scrollbox-Windows.zip --title "Scrollbox $env:GITHUB_REF_NAME" --notes "Scrollbox-Chrome.zip is the Chrome extension. Scrollbox-Windows.zip is the Windows 10 and 11 app, built by GitHub from this source. Install steps are in the README."
+          if ($LASTEXITCODE -ne 0) { throw 'Release failed' }
+        env:
+          GH_TOKEN: ${{ github.token }}

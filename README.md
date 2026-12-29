@@ -1,16 +1,52 @@
-# Scrollbox
+# Scrollbox: auto scroll any area in Chrome or Windows
 
-Draw a box over a feed or panel and it scrolls by itself on a timer you set. There are two versions:
+**Draw a box over a feed, article or panel and it scrolls by itself.** Scrollbox is a free, open source auto scroller for hands-free reading and browsing. It comes as a Chrome extension and as a Windows app.
 
-- **`chrome/`**: Chrome extension. Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose this folder. Details in `chrome/README.txt`.
-- **`windows/`**: Windows 10 and 11 app (C#, WPF, .NET Framework 4.8). Details in `windows/Readme.txt`.
+![A box drawn over a reading list, with the small Scrollbox toolbar above it](docs/img/scrollbox.png)
 
-## Shortcuts
+[Website](https://husnain1097.github.io/scrollbox/) · [Download](https://github.com/Husnain1097/scrollbox/releases/latest) · [Privacy](PRIVACY.md) · [Report a problem](https://github.com/Husnain1097/scrollbox/issues)
 
-| | Start or pause | Stop | Other |
-|---|---|---|---|
-| Chrome | Alt+Shift+S | Alt+Shift+X | Alt+Shift+B draws a box |
-| Windows | F8 | F10 | F9 sends one test scroll |
+## What it does
+
+- Scrolls only the area you choose, so the rest of the page can stay still.
+- Waits as long as you like between scrolls, from 1 second to 1 hour, fixed or varied.
+- Scrolls down or up, by a full screen or less.
+- Waits while you type, switch tabs or cover the area.
+- Starts, pauses and stops from the keyboard.
+- No network requests, account or tracking.
+
+## Which version?
+
+| | Chrome extension | Windows app |
+|---|---|---|
+| Works in | Normal web pages in Chrome | Most windows that scroll with the mouse wheel |
+| Start or pause | Alt+Shift+S | F8 |
+| Stop | Alt+Shift+X | F10 |
+| Other | Alt+Shift+B draws a box | F9 sends one test scroll |
+
+## Install
+
+**Chrome extension**
+
+1. Download `Scrollbox-Chrome.zip` from the [latest release](https://github.com/Husnain1097/scrollbox/releases/latest) and unzip it. Keep the folder.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `Scrollbox-Chrome` folder.
+4. Open a page, click the Scrollbox icon, then **Select area**.
+
+**Windows app** (Windows 10 or 11)
+
+1. Download `Scrollbox-Windows.zip` from the [latest release](https://github.com/Husnain1097/scrollbox/releases/latest) and unzip it.
+2. Open `Scrollbox.exe` and click **Select area**.
+
+The app is not signed, so Windows may warn you the first time. The release file is built by GitHub from the source in this repository, and you can also build it yourself.
+
+More detail is in [chrome/README.txt](chrome/README.txt) and [windows/Readme.txt](windows/Readme.txt).
+
+## Good to know
+
+- It scrolls on a timer. It cannot tell how long a video is or when it ends.
+- The Chrome version cannot scroll inside embedded frames, on `chrome://` pages or in the Chrome Web Store.
+- Some websites and apps do not allow automated scrolling. Check their rules before using it there.
 
 ## Build the Windows app
 
@@ -20,8 +56,8 @@ No downloads needed. In PowerShell, from `windows\Source`:
 .\Build.ps1
 ```
 
-This writes `windows\Scrollbox.exe`. `.\Build.ps1 -Test` runs the checks and briefly shows test windows.
+`.\Build.ps1 -Test` runs the checks and briefly shows test windows.
 
-## Privacy
+## License
 
-Neither version reads page text or sends anything over the network. Only your control settings are saved.
+[MIT](LICENSE). Not affiliated with Google or Microsoft.
