@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scrollbox</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="core.js"></script>
+<script defer src="popup.js"></script>
+</head>
+<body>
+<header><img src="icons/48.png" width="29" height="29" alt=""><h1>Scrollbox</h1><span id="phase">Connecting</span></header>
+<main>
+<section id="zone">
+  <div><h2 id="areaTitle">Scroll area</h2><p id="areaNote">Draw a box over the feed.</p></div>
+  <button id="pick" disabled>Select area</button>
+</section>
+<fieldset id="settings" disabled>
+  <div class="head"><strong>Time between scrolls</strong><small>seconds</small></div>
+  <div class="range">
+    <input type="number" id="min" aria-label="Minimum seconds" min="1" max="3600" value="30" required>
+    <small>to</small>
+    <input type="number" id="max" aria-label="Maximum seconds" min="1" max="3600" value="45" required>
+  </div>
+  <div class="row">
+    <label for="quick"><strong>Occasional quick skips</strong><small id="chanceNote">12% chance of a 2–5 second wait</small></label>
+    <input type="checkbox" class="switch" id="quick" checked>
+  </div>
+  <div class="pair">
+    <label>Direction<select id="direction"><option value="down">↓ Down</option><option value="up">↑ Up</option></select></label>
+    <label>Distance<select id="distance"><option value="100">One screen</option><option value="75">¾ screen</option><option value="50">½ screen</option><option value="25">¼ screen</option></select></label>
+  </div>
+  <details>
+    <summary>Scroll options</summary>
+    <div class="pair">
+      <label>Method<select id="mode"><option value="auto">Automatic</option><option value="panel">Panel</option><option value="wheel">Wheel event</option></select></label>
+      <label>Quick skip %<input type="number" id="chance" aria-label="Skip chance" min="1" max="50" value="12" required></label>
+    </div>
+    <div class="row outline"><label for="frame">Show outline while scrolling</label><input class="switch" id="frame" type="checkbox" checked></div>
+    <small>Try Wheel event if a feed ignores panel scrolling. Some sites ignore wheel events from extensions.</small>
+  </details>
+</fieldset>
+<p id="status" role="status" aria-live="polite">Connecting to the active tab…</p>
+<div class="actions">
+ <button id="toggle" class="primary" disabled>Start scrolling</button>
+ <button id="test" disabled>Test</button>
+ <button id="stop" disabled>Stop</button>
+</div>
+</main>
+<footer><span><kbd id="toggleKey">Alt Shift S</kbd> Start / pause</span><span><kbd id="stopKey">Alt Shift X</kbd> Stop</span></footer>
+</body>
+</html>
